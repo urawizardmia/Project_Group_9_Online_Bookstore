@@ -1,11 +1,10 @@
 .landingPage {
-  background-image: 
-    url("/faeTombs.png");
+  background-image: url("/faeTombs.png");
   background-size: cover;
   background-position: center;
   min-height: 100vh;
 
-  display:flex;
+  display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
@@ -46,11 +45,9 @@
 }
 
 .bookCard {
-
   margin-bottom: var(--plank);
   display: flex;
   justify-content: center;
-
 }
 
 .bookCard img {
@@ -76,6 +73,7 @@
   &:hover {
     border-color: var(--accent-border);
   }
+
   &:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -93,8 +91,8 @@
   }
 
   .base {
-    width: 170px;
     position: relative;
+    width: 170px;
     z-index: 0;
   }
 
@@ -107,8 +105,8 @@
     z-index: 1;
     top: 34px;
     height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg)
+      rotateY(39deg) scale(1.4);
   }
 
   .vite {
@@ -116,8 +114,8 @@
     top: 107px;
     height: 26px;
     width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg)
+      rotateY(39deg) scale(0.8);
   }
 }
 
@@ -142,9 +140,10 @@
 
   & > div {
     flex: 1 1 0;
-    padding: 32px;
+    padding: 32px 32px 0;
+
     @media (max-width: 1024px) {
-      padding: 24px 20px;
+      padding: 32px 20px 24px;
     }
   }
 
@@ -195,6 +194,7 @@
     &:hover {
       box-shadow: var(--shadow);
     }
+
     .button-icon {
       height: 18px;
       width: 18px;
@@ -221,6 +221,7 @@
 #spacer {
   height: 88px;
   border-top: 1px solid var(--border);
+
   @media (max-width: 1024px) {
     height: 48px;
   }
@@ -242,8 +243,189 @@
     left: 0;
     border-left-color: var(--border);
   }
+
   &::after {
     right: 0;
     border-right-color: var(--border);
   }
+}
+
+.details {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.detailsPanel {
+  background-color: white;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.detailsPanel > img {
+  width: 180px;
+  height: auto;
+  margin: 15px auto;
+  display: block;
+}
+
+.closePanel {
+  display: block;
+  margin-left: auto;
+}
+
+.reviewForm {
+  max-width: 600px;
+  margin: 20px auto;
+  border-top: 1px solid #ccc;
+  padding: 15px;
+}
+
+.reviewForm textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  border-radius: 6px;
+}
+
+.reviewForm button[type="submit"] {
+  margin-top: 10px;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.stars button {
+  background: none;
+  border: none;
+  color: #d4a017;
+  font-size: 28px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.bookReviews {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.savedReview {
+  border-top: 1px solid #ccc;
+  padding: 10px 0;
+}
+
+.savedReview p:first-child {
+  color: #d4a017;
+  font-size: 20px;
+}
+
+body {
+  background-color: #1b1410;
+}
+
+#root {
+  background-color: #1b1410;
+  border: none;
+}
+
+button {
+  background-color: #493426;
+  color: #e8dac5;
+  border: 1px solid #b99a63;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #654a35;
+}
+
+.landingSearchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.landingSearchBar input {
+  width: 280px;
+  padding: 10px;
+  background-color: #302219;
+  color: #e8dac5;
+  border: 1px solid #b99a63;
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.landingSearchBar button {
+  margin-top: 0;
+}
+
+.landingPage h1 {
+  color: #e8dac5;
+}
+
+.detailsPanel {
+  background-color: #302219;
+  color: #e8dac5;
+  border: 1px solid #b99a63;
+}
+
+.detailsPanel h2,
+.detailsPanel h3 {
+  color: #e8dac5;
+  font-family: Georgia, serif;
+}
+
+.reviewForm textarea {
+  background-color: #1b1410;
+  color: #e8dac5;
+  border: 1px solid #b99a63;
+}
+
+.reviewForm,
+.savedReview {
+  border-top-color: #654a35;
+}
+
+.stars button {
+  background: none;
+  border: none;
+  color: #d4a017;
+}
+
+.stars button:hover {
+  background: none;
+  color: #f5ce76;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b5a18b;
+}
+
+.bookPage > button {
+  margin: 12px;
 }

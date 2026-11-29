@@ -152,3 +152,10 @@ ALTER TABLE ONLY public.books
 
 \unrestrict ZhI04ZbTPZC4uxyNJ9CiNxccXAwIlHodzxgCkmMHN95TrgBrBLKPJDMNqcjM29c
 
+-- Create table for book reviews and ratings
+CREATE TABLE public.reviews (
+    id SERIAL PRIMARY KEY,
+    book_id INTEGER NOT NULL REFERENCES public.books(id),
+    review TEXT NOT NULL,
+    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5)
+);
