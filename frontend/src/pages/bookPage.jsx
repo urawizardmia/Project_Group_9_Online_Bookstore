@@ -16,7 +16,7 @@ function BookPage(props) {
 	return (
     
     <div className="bookPage">
-    	<button onClick={props.onReturnLanding}>Return to landing page</button>
+    	<button onClick={props.onReturnLanding}>Return to Landing Page</button>
 
     <div className="bookShelf">
     	{books.map((book) => (
