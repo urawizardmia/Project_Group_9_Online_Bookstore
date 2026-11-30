@@ -4,7 +4,7 @@ function ReviewForm(props) {
     const [review, setReview] = useState("");
     const [rating, setRating] = useState(0);
 
-    // Submit review and rating to the backend
+    // submits review and rating to the backend
     async function submitReview(event) {
         event.preventDefault();
 

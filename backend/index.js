@@ -39,7 +39,7 @@ app.get("/books", async (req, res) => {
     }
 });
 
-// get one book from database
+// gets one book from database
 app.get("/books/:id", async (req, res) => {
     try {
         const result = await db.query("SELECT * FROM books WHERE id = $1", [req.params.id]);
@@ -55,7 +55,7 @@ app.get("/books/:id", async (req, res) => {
     }
 });
 
-// get all reviews for a specific book
+// gets all reviews for specific book
 app.get("/books/:id/reviews", async (req, res) => {
     try {
         const result = await db.query("SELECT * FROM reviews WHERE book_id = $1", [req.params.id]);
@@ -67,7 +67,7 @@ app.get("/books/:id/reviews", async (req, res) => {
     }
 });
 
-// save a review and rating to the database
+// saves a review and rating to database
 app.post("/books/:id/reviews", async (req, res) => {
     const bookId = req.params.id;
     const { review, rating } = req.body;

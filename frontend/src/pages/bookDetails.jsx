@@ -3,8 +3,8 @@ import { useState, useEffect } from "react";
 
 function BookDetails(props) {
     const [reviews, setReviews] = useState([]);
-	
-    // Get reviews for the selected book
+
+    // gets reviews for the selected book
     function getReviews() {
         fetch(`http://localhost:3000/books/${props.book.id}/reviews`)
             .then((response) => response.json())
@@ -15,7 +15,7 @@ function BookDetails(props) {
         getReviews();
     }, [props.book.id]);
 
-    // Calculate the average rating
+    // calculates the average rating
     let averageRating = 0;
 
     if (reviews.length > 0) {
@@ -34,7 +34,7 @@ function BookDetails(props) {
         day: "numeric",
     });
 
-        return (
+    return (
         <div className="details" onClick={props.onClose}>
             <div className="detailsPanel" onClick={(event) => event.stopPropagation()}>
                 <button className="closePanel" onClick={props.onClose}>
@@ -49,20 +49,11 @@ function BookDetails(props) {
                     <p className="genre">Genre: {props.book.genre}</p>
                     <p className="publication">Published: {date}</p>
 
-                    <p>
-                        Average Rating: {reviews.length > 0
-                            ? averageRating.toFixed(1) + "/5 ★"
-                            : "No ratings yet"}
-                    </p>
+                    <p>Average Rating: {reviews.length > 0 ? averageRating.toFixed(1) + "/5 ★" : "No ratings yet"}</p>
 
-                    <p className="description">
-                        Description: {props.book.description}
-                    </p>
+                    <p className="description">Description: {props.book.description}</p>
 
-                    <ReviewForm
-                        bookId={props.book.id}
-                        onReviewSubmitted={getReviews}
-                    />
+                    <ReviewForm bookId={props.book.id} onReviewSubmitted={getReviews} />
 
                     <div className="bookReviews">
                         <h3>Current Reviews</h3>
