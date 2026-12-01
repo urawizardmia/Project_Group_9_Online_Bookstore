@@ -50,7 +50,7 @@ function BookPage(props) {
 				return getYear(bookOne) - getYear(bookTwo);
 			}
 			//year desc order
-			return getYear(otherBook) - getYear(bookOne);
+			return getYear(bookTwo) - getYear(bookOne);
 		})
 
 	return (
